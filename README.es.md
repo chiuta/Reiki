@@ -63,7 +63,7 @@ Descarga `index.html` y ábrelo en un navegador; no necesita Internet. Para GitH
 
 ## Licencia
 
-MIT — véase el archivo LICENSE.
+Apache-2.0 — véase el archivo LICENSE.
 
 ## Autor
 

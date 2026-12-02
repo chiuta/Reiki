@@ -73,7 +73,7 @@ The "What the evidence says" panel now lists its sources in all 8 languages: Joy
 
 ## License
 
-MIT — see the LICENSE file.
+Apache-2.0 — see the LICENSE file.
 
 ## Author
 

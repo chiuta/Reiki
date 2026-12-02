@@ -63,7 +63,7 @@ Téléchargez `index.html` et ouvrez-le dans un navigateur ; il n'a pas besoin d
 
 ## Licence
 
-MIT — voir le fichier LICENSE.
+Apache-2.0 — voir le fichier LICENSE.
 
 ## Auteur
 

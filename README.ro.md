@@ -73,7 +73,7 @@ Panoul „Ce spun dovezile” își citează acum sursele în cele 8 limbi: Joyc
 
 ## Licență
 
-MIT — vezi fișierul LICENSE.
+Apache-2.0 — vezi fișierul LICENSE.
 
 ## Autor
 

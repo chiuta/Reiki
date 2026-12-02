@@ -63,7 +63,7 @@ Lade `index.html` herunter und öffne sie in einem Browser; sie braucht kein Int
 
 ## Lizenz
 
-MIT — siehe die Datei LICENSE.
+Apache-2.0 — siehe die Datei LICENSE.
 
 ## Autor
 
