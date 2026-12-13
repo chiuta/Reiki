@@ -1,5 +1,12 @@
 # Jurnal de modificări — Reiki
 
+## 2.1.5 — 2026-12-13
+
+Audit adversarial (13 decembrie 2026):
+
+- **Design (320 px):** rândul de unelte (limbă, tipărire, distribuire, ecran complet, ecran activ) nu se mai taie la marginea dreaptă pe ecrane înguste; butoanele trec pe rândul următor.
+- **SEO:** `rel=canonical`, `og:url` și `og:image` indicau `chiuta.github.io/Reiki`; acum indică `reiki.chiuta.ro`. Adăugate `og:site_name`, `og:locale`, dimensiunile imaginii, cardul Twitter, date structurate JSON-LD `WebApplication`, `meta referrer`, `robots.txt` și `sitemap.xml`.
+
 ## 2.1.4 — 2026-11-30
 
 fff-kit 1.8.2 + fff-texturi 1.2.0: bara de distribuire strânsă implicit pe orice ecran; «Buy Me a Coffee» apare după câteva minute de utilizare activă, fără să acopere alte elemente; contrast garantat (WCAG) pentru textul de pe texturile fractale.
