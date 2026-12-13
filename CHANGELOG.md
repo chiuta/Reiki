@@ -1,5 +1,9 @@
 # Jurnal de modificări — Reiki
 
+## Nepublicat
+
+- Nou: butonul „Importă (.txt)” în Jurnal (pereche a descărcării): adaugă textul unui fișier la sfârșitul jurnalului, fără să-l înlocuiască; respinge fișierele goale, binare sau peste 1 MB; texte în toate cele 8 limbi. Test: `tests/jurnal-import.test.mjs`
+
 ## 2.1.5 — 2026-12-13
 
 Audit adversarial (13 decembrie 2026):
