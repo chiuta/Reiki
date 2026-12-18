@@ -20,8 +20,8 @@
     "reiki.parcurse",
     "reiki.sesiuni"
   ],
-  "sizeBytes": 870223,
-  "sha256": "814afe02409d393f24c7b69cdb9ad3c0b2d1432b9f78d5608238f56ea3876465",
+  "sizeBytes": 871844,
+  "sha256": "ad3562b1bbed139ed99eea600077f9e92762050bd7505949ca7940a7b517bd73",
   "csp": {
     "present": true,
     "directives": {
@@ -96,10 +96,10 @@
   "selfSerializing": false,
   "quality": {
     "scores": {
-      "perf": 0,
-      "a11y": 0,
-      "bp": 0,
-      "seo": 0
+      "perf": 68,
+      "a11y": 100,
+      "bp": 100,
+      "seo": 92
     },
     "date": "2026-12-18",
     "tool": "Lighthouse 12.8.2",
