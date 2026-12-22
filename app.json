@@ -20,8 +20,8 @@
     "reiki.parcurse",
     "reiki.sesiuni"
   ],
-  "sizeBytes": 874282,
-  "sha256": "c19566fdbbc06e6bd3782011fabb54047fed2301b131da81af85af1ab186519d",
+  "sizeBytes": 875603,
+  "sha256": "cd8cfe06302e1ee2c7348da499b04d6dbbe52e83a9a3691cab263d216c11b958",
   "csp": {
     "present": true,
     "directives": {
