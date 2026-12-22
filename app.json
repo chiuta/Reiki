@@ -20,13 +20,13 @@
     "reiki.parcurse",
     "reiki.sesiuni"
   ],
-  "sizeBytes": 871844,
-  "sha256": "ad3562b1bbed139ed99eea600077f9e92762050bd7505949ca7940a7b517bd73",
+  "sizeBytes": 874282,
+  "sha256": "c19566fdbbc06e6bd3782011fabb54047fed2301b131da81af85af1ab186519d",
   "csp": {
     "present": true,
     "directives": {
       "default-src": "'none'",
-      "script-src": "sha256×8",
+      "script-src": "sha256×9",
       "style-src": "'unsafe-inline'",
       "img-src": "'self' data:",
       "base-uri": "'none'",
