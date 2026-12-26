@@ -2,8 +2,8 @@
   "schema": 1,
   "slug": "reiki",
   "name": "Reiki — curs interactiv",
-  "version": "2.1.5",
-  "updated": "2026-12-13",
+  "version": "2.2.0",
+  "updated": "2026-12-26",
   "description": "Curs interactiv despre Reiki: istoric, cele trei grade (Shoden, Okuden, Shinpiden), exerciții, diagramă a pozițiilor, linii și școli, glosar, jurnal și autoevaluare. Practică bazată pe credințe, fără dovezi științifice de vindecare. Offline, fără frontiere.",
   "egress": [],
   "permissions": [
@@ -20,8 +20,8 @@
     "reiki.parcurse",
     "reiki.sesiuni"
   ],
-  "sizeBytes": 880597,
-  "sha256": "09c0797f921baf53d09355570f062caa0a83b9da43e96658e307878163550ba3",
+  "sizeBytes": 881276,
+  "sha256": "94d9db0a4a9d3698c319bf4b47e52d9e03395340260f66f4783017d9bcafb1d0",
   "csp": {
     "present": true,
     "directives": {
