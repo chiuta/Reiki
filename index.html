@@ -7220,7 +7220,7 @@ dialog.fff-p2p .fff-p2p-warn{background:#3b2f0e;color:#ffe9b0;border-color:#d9a4
 <meta name="application-version" content="2.2.1">
 <meta name="last-updated" content="2026-12-27">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Xfi2lWpNsue3ofcSa6nKIqNj6Ud5N0Nl6+HJdsYSgNY=' 'sha256-QrjB1MbPYLmnffTbp57xa6SwKTdVSUGUyaLDtOnyJ+k=' 'sha256-YOXtliafEo00eCEz5wBztZGe8AQywGmkcA1G7T2Ab2A=' 'sha256-FEE9Bpm4apQjOvDZjZMG2lgayVjC9yntFlE/d6uHyIY=' 'sha256-YO40Pa9U54kBXfBS8s7ySLVhwIuT7JC9cMSApha5DIk=' 'sha256-dkOyjmCVzaL05Ugh0++JuBIhmw2Dt7N2YshkDTwP54w=' 'sha256-hLyc+4C49YvgHCUya/tTJTTaX8OWCysBwyqVnUHUHaY=' 'sha256-ePKhxygnzbhREe6HzXPU0NGE9gkNWrDNXIib0iE7AJE=' 'sha256-oYISwcu9ke0o6TuUMNjPJxQw8w6LC6/kQwqsZ5NKdh0='; style-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'; manifest-src 'self'; worker-src 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Xfi2lWpNsue3ofcSa6nKIqNj6Ud5N0Nl6+HJdsYSgNY=' 'sha256-QrjB1MbPYLmnffTbp57xa6SwKTdVSUGUyaLDtOnyJ+k=' 'sha256-YOXtliafEo00eCEz5wBztZGe8AQywGmkcA1G7T2Ab2A=' 'sha256-FEE9Bpm4apQjOvDZjZMG2lgayVjC9yntFlE/d6uHyIY=' 'sha256-YO40Pa9U54kBXfBS8s7ySLVhwIuT7JC9cMSApha5DIk=' 'sha256-dkOyjmCVzaL05Ugh0++JuBIhmw2Dt7N2YshkDTwP54w=' 'sha256-ymOTJOCtMSFqE2KGFETRL22/xUmvsA6YTRteS8gsMGQ=' 'sha256-ePKhxygnzbhREe6HzXPU0NGE9gkNWrDNXIib0iE7AJE=' 'sha256-oYISwcu9ke0o6TuUMNjPJxQw8w6LC6/kQwqsZ5NKdh0='; style-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'; manifest-src 'self'; worker-src 'self'; upgrade-insecure-requests">
 <meta name="theme-color" content="#242B3D">
 <noscript><style>.panel{display:block !important;margin-bottom:48px}.nav-toggle,.toolbar{display:none !important}.disclaimer{position:static !important}</style></noscript>
 <title>Reiki — curs interactiv</title>
@@ -8277,16 +8277,29 @@ dialog.fff-p2p .fff-p2p-warn{background:#3b2f0e;color:#ffe9b0;border-color:#d9a4
   var journalText = $("journalText");
   var journalDownload = $("journalDownload");
   var journalClear = $("journalClear");
-  var JKEY = "reiki.jurnal", jStored = false;
+  var JKEY = "reiki.jurnal", jStored = false, jLast = "";
   try{
     var jv = localStorage.getItem(JKEY);
     if(jv !== null){ journalText.value = jv; }
+    jLast = jv || "";
     localStorage.setItem(JKEY + ".t", "1"); localStorage.removeItem(JKEY + ".t"); jStored = true;
   }catch(err){ jStored = false; }
   function jSave(){
     if(!jStored) return;
-    try{ if(journalText.value) localStorage.setItem(JKEY, journalText.value); else localStorage.removeItem(JKEY); }catch(err){ jStored = false; }
+    try{
+      /* altă filă a scris între timp: se păstrează ambele texte */
+      var cur = localStorage.getItem(JKEY) || "", v = journalText.value;
+      if(cur !== jLast && cur && cur !== v && v.indexOf(cur) < 0){
+        journalText.value = v = v ? v + "\n\n———\n\n" + cur : cur; say(t("j.merged"));
+      }
+      if(v) localStorage.setItem(JKEY, v); else localStorage.removeItem(JKEY);
+      jLast = v;
+    }catch(err){ jStored = false; }
   }
+  window.addEventListener("storage", function(e){
+    if(e.key !== JKEY || !journalText || journalText.value !== jLast) return;
+    journalText.value = jLast = e.newValue || "";
+  });
   if(journalText) journalText.addEventListener("input", jSave);
   if(journalDownload){
     journalDownload.addEventListener("click", function(){
@@ -8315,6 +8328,8 @@ dialog.fff-p2p .fff-p2p-warn{background:#3b2f0e;color:#ffe9b0;border-color:#d9a4
   window.addEventListener("beforeunload", function(e){
     if(!jStored && journalText && journalText.value.trim()){ e.preventDefault(); e.returnValue = ""; }
   });
+
+  I18.add({"j.merged":["Jurnalul a fost modificat în altă filă; ambele texte au fost păstrate.","The journal was changed in another tab; both texts were kept.","Le journal a été modifié dans un autre onglet ; les deux textes ont été conservés.","Il diario è stato modificato in un’altra scheda; sono stati conservati entrambi i testi.","El diario se modificó en otra pestaña; se han conservado ambos textos.","O diário foi alterado noutro separador; ambos os textos foram mantidos.","Das Tagebuch wurde in einem anderen Tab geändert; beide Texte wurden behalten.","A naplót egy másik lapon módosították; mindkét szöveg megmaradt."]});
 
   /* ---- v2.0.0: sesiuni de relaxare ghidate cu temporizator (auto-aplicare; fără pretenții medicale) ---- */
   (function(){
@@ -8442,7 +8457,9 @@ dialog.fff-p2p .fff-p2p-warn{background:#3b2f0e;color:#ffe9b0;border-color:#d9a4
     var queue = [], total = 0, cur = null, revealed = false;
     var elT = $("fcTerm"), elD = $("fcDef"), elC = $("fcCount"), note = $("fcNote");
     var bShow = $("fcShow"), bKnew = $("fcKnew"), bAgain = $("fcAgain"), bClose = $("fcClose");
-    function save(){ try{ localStorage.setItem(FKEY, JSON.stringify(Object.keys(known))); }catch(e){} }
+    function save(reset){ try{
+      if(!reset){ var o = JSON.parse(localStorage.getItem(FKEY) || "[]"); if(Array.isArray(o)) o.forEach(function(k){ if(typeof k === "string") known[k] = 1; }); }
+      localStorage.setItem(FKEY, JSON.stringify(Object.keys(known))); }catch(e){} }
     function nKnown(){ return terms.filter(function(x){ return known[x.k]; }).length; }
     function tTerm(x){ return x.e.querySelector("dt").textContent.trim(); }
     function tDef(x){ return x.e.querySelector("dd").textContent.trim(); }
@@ -8462,7 +8479,7 @@ dialog.fff-p2p .fff-p2p-warn{background:#3b2f0e;color:#ffe9b0;border-color:#d9a4
     }
     start.addEventListener("click", function(){
       var pool = terms.filter(function(x){ return !known[x.k]; });
-      if(!pool.length){ known = {}; save(); pool = terms.slice(); }
+      if(!pool.length){ known = {}; save(true); pool = terms.slice(); }
       queue = shuffle(pool.slice()); total = queue.length;
       start.hidden = true; card.hidden = false; note.textContent = ""; next();
     });
@@ -8601,6 +8618,7 @@ dialog.fff-p2p .fff-p2p-warn{background:#3b2f0e;color:#ffe9b0;border-color:#d9a4
   function markSeen(t){
     if(seen[t]) return;
     seen[t] = 1;
+    try{ var o = JSON.parse(localStorage.getItem(SKEY) || "[]"); if(Array.isArray(o)) o.forEach(function(k){ if(ids.indexOf(k) >= 0) seen[k] = 1; }); }catch(e){}
     try{ localStorage.setItem(SKEY, JSON.stringify(Object.keys(seen))); }catch(e){}
     paintProgress();
   }
